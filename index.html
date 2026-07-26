@@ -108,6 +108,7 @@
   .missedlist{ text-align:left; font-size:13px; line-height:1.8; color:#c9d5e2; margin-top:4px; padding-left:18px;}
   .missedlist li{margin-bottom:10px;}
   .missedlist .mq{font-weight:700; color:var(--chalk);}
+  .missedlist .ma{ color:var(--green); font-weight:700; margin-top:3px; }
   .footnote{ font-size:11px; color:#6f859c; margin-top:16px; text-align:center; line-height:1.6; }
   .catwrap{ text-align:left; margin-bottom:20px; }
   .catwrap-title{ font-size:12px; color:var(--gold); letter-spacing:1px; margin-bottom:10px; font-weight:700; }
@@ -575,8 +576,12 @@ function showResult(){
       q.textContent = "【" + m.tag + "】";
       const t = document.createElement('div');
       t.textContent = m.q;
+      const a = document.createElement('div');
+      a.className = 'ma';
+      a.textContent = "正解：" + m.choices[m.answer];
       li.appendChild(q);
       li.appendChild(t);
+      li.appendChild(a);
       list.appendChild(li);
     });
     missedWrap.appendChild(list);
